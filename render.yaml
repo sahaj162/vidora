@@ -1,0 +1,21 @@
+# Render Blueprint: New > Blueprint, pick this repo. Render asks for GEMINI_API_KEY on first deploy.
+services:
+  - type: web
+    name: vidora
+    runtime: node
+    plan: starter          # paid plan: free plans sleep and wipe in-memory meetings
+    numInstances: 1        # rooms live in memory: must stay a single instance
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false

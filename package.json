@@ -1,0 +1,21 @@
+{
+  "name": "vidora",
+  "version": "1.0.0",
+  "description": "Real-time video meetings with WebRTC + WebSockets: reactions, recording, captions and AI summaries.",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
